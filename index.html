@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gauri 🌹</title>
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(#ffd6e8,#fff);
+  text-align:center;
+  overflow:hidden;
+}
+h1{
+  margin-top:20px;
+  font-size:2.2rem;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{color:#ff4d6d;}
+  to{color:#ff8fa3;}
+}
+#game{
+  margin-top:20px;
+}
+.rose{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+}
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  border-radius:25px;
+  font-size:16px;
+}
+img{
+  width:85%;
+  max-width:300px;
+  border-radius:20px;
+  margin-top:20px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌹 Gauri 🌹</h1>
+<p>Tap the falling roses 💖</p>
+
+<div id="game"></div>
+<p id="score">Score: 0</p>
+
+<button onclick="startGame()">Start Game</button>
+
+<img id="gauriPic" src="gauri.jpg">
+
+<audio autoplay loop>
+  <source src="lovestory.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let score=0;
+function startGame(){
+  setInterval(()=>{
+    let rose=document.createElement("div");
+    rose.innerHTML="🌹";
+    rose.className="rose";
+    rose.style.left=Math.random()*90+"%";
+    rose.style.top="0px";
+    rose.onclick=()=>{
+      score++;
+      document.getElementById("score").innerText="Score: "+score;
+      rose.remove();
+      if(score==10){
+        document.getElementById("gauriPic").style.display="block";
+      }
+    }
+    document.body.appendChild(rose);
+    let fall=setInterval(()=>{
+      let top=parseInt(rose.style.top);
+      rose.style.top=top+5+"px";
+      if(top>window.innerHeight){
+        rose.remove();
+        clearInterval(fall);
+      }
+    },50);
+  },800);
+}
+</script>
+
+</body>
+</html>
